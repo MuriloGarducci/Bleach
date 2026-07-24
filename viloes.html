@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ÀS DO SEIREITEI - Os Vilões</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Arial', sans-serif; background: linear-gradient(135deg, #0a0a0a 0%, #1a0d1a 50%, #0d1a1a 100%); color: #e0e0e0; line-height: 1.6; overflow-x: hidden; }
+        .container { max-width: 1400px; margin: 0 auto; padding: 20px; }
+        header { text-align: center; padding: 40px 0; background: rgba(0,0,0,0.8); border-bottom: 3px solid #ff6b35; margin-bottom: 40px; position: relative; overflow: hidden; }
+        h1 { font-size: 3em; background: linear-gradient(45deg, #ff6b35, #f7931e, #ffd23f); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 10px; }
+        .nav { display: flex; justify-content: center; gap: 10px; margin-top: 20px; flex-wrap: wrap; }
+        .nav-btn { padding: 12px 24px; background: linear-gradient(45deg, #222, #444); color: #fff; border: 1px solid #555; border-radius: 25px; cursor: pointer; transition: all 0.3s ease; font-weight: bold; text-decoration: none; display: inline-block; }
+        .nav-btn:hover { transform: translateY(-3px); background: #333; }
+        .nav-btn.active { background: linear-gradient(45deg, #ff6b35, #f7931e); border-color: #ff6b35; }
+        .subsection-title { color: #ff6b35; font-size: 2em; margin-top: 30px; margin-bottom: 20px; border-bottom: 2px solid #333; padding-bottom: 10px; text-transform: uppercase; }
+        .story-block { background: rgba(20, 10, 20, 0.6); border-radius: 12px; padding: 25px; border: 1px solid #442244; margin-bottom: 25px; }
+        .mechanics-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 25px; margin-top: 20px; margin-bottom: 30px; }
+        .mech-card { background: rgba(15,15,15,0.85); border-left: 4px solid #ff6b35; padding: 25px; border-radius: 10px; border: 1px solid #2d2d2d; border-left-width: 4px; }
+        .mech-title { color: #ff6b35; font-weight: bold; font-size: 1.3em; margin-bottom: 15px; text-transform: uppercase; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>ÀS DO SEIREITEI</h1>
+            <p style="font-size: 1.2em; color: #ccc; margin-bottom: 20px;">Campanha RPG de Bleach Alternativo</p>
+            <nav class="nav">
+                <a href="index.html" class="nav-btn">Introdução & Linha do Tempo</a>
+                <a href="sistema.html" class="nav-btn">O Sistema (PDF)</a>
+                <a href="ressonancia.html" class="nav-btn">Ressonância & Mecânicas</a>
+                <a href="entidades.html" class="nav-btn">As Entidades</a>
+                <a href="viloes.html" class="nav-btn active">Os Vilões (Kenpachis)</a>
+                <a href="universo.html" class="nav-btn">Estruturas do Universo</a>
+            </nav>
+        </header>
+
+        <section class="section active">
+            <h2 class="subsection-title">A Rebelião dos 5 Kenpachis</h2>
+            <div class="story-block">
+                <p>Os Kenpachis mais poderosos da história da Soul Society enlouqueceram e iniciaram uma insurreição em massa contra as estruturas do Seireitei.</p>
+            </div>
+
+            <div class="mechanics-grid">
+                <div class="mech-card" style="border-left-color: #b10000;">
+                    <div class="mech-title">1º Kenpachi (Nome Oculto)</div>
+                    <p><strong>O Criador:</strong> Considerado o ser vivo mais poderoso do enredo, superando o próprio Comandante do Seireitei. Foi o mentor intelectual e prático da rebelião de renegados. É o arquiteto original da corrupção que deu origem às Entidades do Inferno.</p>
+                </div>
+                <div class="mech-card" style="border-left-color: #8e44ad;">
+                    <div class="mech-title">2º Kenpachi — ? Beaumont</div>
+                    <p><strong>Laços Rompidos:</strong> Irmão mais velho de Kenji Beaumont. Sua força e motivações profundas ainda guardam mistérios, mas o embate familiar é inevitável.</p>
+                </div>
+                <div class="mech-card" style="border-left-color: #e67e22;">
+                    <div class="mech-title">3ª Kenpachi — Beatrice</div>
+                    <p>Integrante da elite dos revoltosos, uma shinigami de intelecto memorável, relação de rivalidade com Ushiromiya Battler, participou diretamente da captura estratégica do Capitão Quenzo.</p>
+                </div>
+                <div class="mech-card" style="border-left-color: #1abc9c;">
+                    <div class="mech-title">4º Kenpachi — Yaburu</div>
+                    <p>Monstro, conhecido como Ogro até mesmo entre os capitães por sua força e forma de lutar, tudo sobre seus objetivos, força e passado são um mistério no qual muitos temem querer descobrir.</p>
+                </div>
+                <div class="mech-card" style="border-left-color: #c0392b;">
+                    <div class="mech-title">5º Kenpachi — Miushiki</div>
+                    <p>O algoz que liderou a invasão ao Seireitei, confrontou diretamente o Comandante Hanzo Yugiri e emboscou os players na luta que resultou no aprisionamento de Quenzo, acredita em uma lenda na qual Daiki Kodoku está envolvido...</p>
+                </div>
+            </div>
+        </section>
+    </div>
+</body>
+</html>
+    <script>
+        function showSection(sectionId) {
+            document.querySelectorAll('.section').forEach(section => {
+                section.classList.remove('active');
+            });
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+
+            document.getElementById(sectionId).classList.add('active');
+            
+            // Corrige o bug do event.target garantindo foco no botão correto
+            const clickedBtn = Array.from(document.querySelectorAll('.nav-btn')).find(btn => btn.getAttribute('onclick').includes(sectionId));
+            if(clickedBtn) clickedBtn.classList.add('active');
+
+            document.querySelector('.container').scrollIntoView({ 
+                behavior: 'smooth' 
+            });
+        }
+
+        function createParticles() {
+            const header = document.querySelector('header');
+            const oldParticles = header.querySelectorAll('div[style*="animation: float"]');
+            oldParticles.forEach(p => p.remove());
+            
+            for(let i = 0; i < 8; i++) {
+                const particle = document.createElement('div');
+                particle.style.cssText = `
+                    position: absolute;
+                    width: 2.5px;
+                    height: 2.5px;
+                    background: rgba(255,107,53,0.6);
+                    border-radius: 50%;
+                    left: ${Math.random()*100}%;
+                    top: ${Math.random()*100}%;
+                    animation: float ${3.5+Math.random()*3.5}s infinite linear;
+                    opacity: ${Math.random()*0.4 + 0.3};
+                    pointer-events: none;
+                `;
+                header.appendChild(particle);
+            }
+        }
+
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes float {
+                0% { transform: translateY(50px) rotate(0deg); opacity: 0; }
+                10% { opacity: 1; }
+                90% { opacity: 1; }
+                100% { transform: translateY(-100px) rotate(360deg); opacity: 0; }
+            }
+        `;
+        document.head.appendChild(style);
+
+        createParticles();
+        setInterval(createParticles, 10000);
+    </script>

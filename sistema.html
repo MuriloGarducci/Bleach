@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ÀS DO SEIREITEI - Sistema</title>
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+        }
+
+        body{
+            font-family:'Arial',sans-serif;
+            background:linear-gradient(135deg,#0a0a0a 0%,#1a0d1a 50%,#0d1a1a 100%);
+            color:#e0e0e0;
+            line-height:1.6;
+            overflow-x:hidden;
+        }
+
+        .container{
+            max-width:1400px;
+            margin:0 auto;
+            padding:20px;
+        }
+
+        header{
+            text-align:center;
+            padding:40px 0;
+            background:rgba(0,0,0,0.8);
+            border-bottom:3px solid #ff6b35;
+            margin-bottom:40px;
+            position:relative;
+            overflow:hidden;
+        }
+
+        h1{
+            font-size:3em;
+            background:linear-gradient(45deg,#ff6b35,#f7931e,#ffd23f);
+            -webkit-background-clip:text;
+            -webkit-text-fill-color:transparent;
+            margin-bottom:10px;
+        }
+
+        .nav{
+            display:flex;
+            justify-content:center;
+            gap:10px;
+            margin-top:20px;
+            flex-wrap:wrap;
+        }
+
+        .nav-btn{
+            padding:12px 24px;
+            background:linear-gradient(45deg,#222,#444);
+            color:#fff;
+            border:1px solid #555;
+            border-radius:25px;
+            cursor:pointer;
+            transition:all .3s ease;
+            font-weight:bold;
+            text-decoration:none;
+            display:inline-block;
+        }
+
+        .nav-btn:hover{
+            transform:translateY(-3px);
+            background:#333;
+        }
+
+        .nav-btn.active{
+            background:linear-gradient(45deg,#ff6b35,#f7931e);
+            border-color:#ff6b35;
+        }
+
+        .subsection-title{
+            color:#ff6b35;
+            font-size:2em;
+            margin-top:30px;
+            margin-bottom:20px;
+            border-bottom:2px solid #333;
+            padding-bottom:10px;
+            text-transform:uppercase;
+        }
+
+        .hero-note{
+            background:linear-gradient(135deg,rgba(255,107,53,.12),rgba(247,147,30,.06));
+            border:1px solid rgba(255,107,53,.35);
+            border-left:4px solid #ff6b35;
+            padding:18px 22px;
+            border-radius:12px;
+            margin-bottom:30px;
+        }
+
+        .content-section{
+            background:rgba(15,15,15,.85);
+            border:1px solid #2d2d2d;
+            border-radius:16px;
+            padding:28px;
+            margin-bottom:28px;
+            box-shadow:0 12px 30px rgba(0,0,0,.28);
+            transition:all .25s ease;
+        }
+
+        .content-section:hover{
+            transform:translateY(-4px);
+            border-color:rgba(255,107,53,.35);
+        }
+
+        .content-section h3{
+            color:#ffd23f;
+            margin-bottom:18px;
+            font-size:1.6em;
+        }
+
+        .content-section h4{
+            color:#ff6b35;
+            margin:20px 0 10px;
+            font-size:1.25em;
+        }
+
+        .content-section p{
+            color:#d7d7d7;
+            margin-bottom:12px;
+        }
+
+        .content-section strong{
+            color:#ffd23f;
+        }
+
+        .quote-box{
+            background:rgba(0,0,0,.35);
+            border-left:4px solid #ffd23f;
+            padding:16px 18px;
+            border-radius:10px;
+            margin:16px 0;
+            font-style:italic;
+        }
+
+        .formula-box{
+            background:rgba(0,0,0,.45);
+            border:1px solid rgba(255,210,63,.25);
+            border-radius:12px;
+            padding:16px;
+            margin:16px 0;
+            text-align:center;
+            font-family:'Courier New',monospace;
+            color:#ffd23f;
+            font-size:1.05em;
+            font-weight:bold;
+        }
+
+        .highlight-grid{
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+            gap:18px;
+            margin-top:18px;
+        }
+
+        .highlight-card{
+            background:rgba(20,20,20,.82);
+            border:1px solid rgba(255,107,53,.22);
+            border-top:3px solid #ff6b35;
+            border-radius:14px;
+            padding:18px;
+        }
+
+        .highlight-card h5{
+            color:#ff6b35;
+            margin-bottom:8px;
+            font-size:1.05em;
+            text-transform:uppercase;
+        }
+
+        .content-section ul{
+            list-style:none;
+            margin-top:10px;
+        }
+
+        .content-section ul li{
+            position:relative;
+            padding-left:22px;
+            margin-bottom:10px;
+        }
+
+        .content-section ul li::before{
+            content:'◆';
+            position:absolute;
+            left:0;
+            color:#ff6b35;
+            font-size:.85em;
+        }
+
+        table{
+            width:100%;
+            border-collapse:collapse;
+            margin:20px 0;
+            background:rgba(20,20,20,.6);
+            border-radius:14px;
+            overflow:hidden;
+            border:1px solid rgba(255,255,255,.08);
+        }
+
+        th,td{
+            padding:12px;
+            text-align:left;
+            border:1px solid #444;
+        }
+
+        th{
+            background:#ff6b35;
+            color:#000;
+            font-weight:bold;
+        }
+
+        tbody tr:nth-child(even){
+            background:rgba(255,255,255,.03);
+        }
+
+        tbody tr:hover{
+            background:rgba(255,107,53,.08);
+        }
+
+        .zankensoki-grid,
+        .mechanics-grid{
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+            gap:20px;
+            margin-top:20px;
+        }
+
+        .art-card,
+        .mech-card{
+            background:rgba(15,15,15,.85);
+            padding:20px;
+            border-radius:14px;
+            border:1px solid #ff6b35;
+            position:relative;
+            overflow:hidden;
+            transition:all .25s ease;
+        }
+
+        .art-card::after,
+        .mech-card::after{
+            content:'';
+            position:absolute;
+            inset:0;
+            background:linear-gradient(135deg,rgba(255,107,53,.10),transparent 60%);
+            pointer-events:none;
+        }
+
+        .art-card:hover,
+        .mech-card:hover{
+            transform:translateY(-5px);
+            box-shadow:0 16px 36px rgba(0,0,0,.32);
+            border-color:#f7931e;
+        }
+
+        .mech-title{
+            color:#ff6b35;
+            font-weight:bold;
+            font-size:1.2em;
+            margin-bottom:12px;
+            text-transform:uppercase;
+        }
+
+        @keyframes float{
+            0%{
+                transform:translateY(50px) rotate(0deg);
+                opacity:0;
+            }
+            10%{opacity:1;}
+            90%{opacity:1;}
+            100%{
+                transform:translateY(-100px) rotate(360deg);
+                opacity:0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <header>
+        <h1>ÀS DO SEIREITEI</h1>
+        <p style="font-size:1.2em;color:#ccc;margin-bottom:20px;">
+            Campanha RPG de Bleach Alternativo
+        </p>
+
+        <nav class="nav">
+            <a href="index.html" class="nav-btn">Introdução & Linha do Tempo</a>
+            <a href="sistema.html" class="nav-btn active">O Sistema (PDF)</a>
+            <a href="ressonancia.html" class="nav-btn">Ressonância & Mecânicas</a>
+            <a href="entidades.html" class="nav-btn">As Entidades</a>
+            <a href="viloes.html" class="nav-btn">Os Vilões (Kenpachis)</a>
+            <a href="universo.html" class="nav-btn">Estruturas do Universo</a>
+        </nav>
+    </header>
+
+    <section class="section active">
+
+        <h2 class="subsection-title">Criação de Personagem</h2>
+
+        <div class="hero-note">
+            <strong>Fundação da Alma.</strong> Cada decisão tomada nesta etapa define não apenas números na ficha, mas a forma como a sua alma reage ao mundo de Bleach — seus ideais, vínculos, poder espiritual e o caminho que seguirá dentro do Seireitei.
+        </div>
+
+        <div class="content-section">
+            <h3>CARACTERÍSTICAS PESSOAIS</h3>
+            <p>
+                Juntamente ao conceito — o primeiro passo — você deve definir e explorar as características pessoais do seu personagem.
+            </p>
+        </div>
+
+        <div class="content-section">
+            <h3>ASPECTOS</h3>
+            <p>Os Aspectos representam a essência do personagem.</p>
+
+            <ul>
+                <li>“Devo manter a ordem acima de tudo.”</li>
+                <li>“O que me importa são os resultados.”</li>
+                <li>“Só acredito no que eu posso ver.”</li>
+            </ul>
+        </div>
+
+        <div class="content-section">
+            <h3>FILOSOFIA</h3>
+
+            <div class="quote-box">
+                <strong>Exemplo — Kaname Tōsen:</strong>
+                “Eu devo tomar o caminho onde menos sangue é derramado”.
+            </div>
+
+            <p>A Filosofia é a bússola que guia o personagem.</p>
+        </div>
+
+        <div class="content-section">
+            <h3>ATRIBUTOS</h3>
+
+            <ul>
+                <li><strong>Força</strong>: Poder físico bruto.</li>
+                <li><strong>Destreza</strong>: Agilidade e reflexos.</li>
+                <li><strong>Constituição</strong>: Resistência e vigor.</li>
+                <li><strong>Inteligência</strong>: Lógica e conhecimento.</li>
+                <li><strong>Sabedoria</strong>: Percepção e intuição.</li>
+                <li><strong>Espírito</strong>: Vontade e presença espiritual.</li>
+            </ul>
+
+            <div class="highlight-grid">
+                <div class="highlight-card">
+                    <h5>Distribuição Inicial</h5>
+                    <p>7 pontos livres para moldar o estilo do personagem.</p>
+                </div>
+
+                <div class="highlight-card">
+                    <h5>Limite na Criação</h5>
+                    <p>Nenhum atributo pode começar acima de 4.</p>
+                </div>
+
+                <div class="highlight-card">
+                    <h5>Evolução</h5>
+                    <p>O teto de atributos sobe para 10 a partir do nível 10.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="content-section">
+            <h3>RECURSOS E VALORES DE COMBATE</h3>
+
+            <h4>Vida (PV)</h4>
+            <p>Valor do Ponto de Partida + Constituição</p>
+
+            <h4>Reiryoku (PR)</h4>
+            <p>5 + Espírito + Bônus</p>
+
+            <h4>Defesa</h4>
+            <p>10 + metade do nível + Destreza ou Força</p>
+        </div>
+
+        <div class="content-section">
+            <h3>SUBINDO DE NÍVEL</h3>
+
+            <table>
+<thead>
+    <tr>
+        <th>Nível</th>
+        <th>Ganhos do Nível</th>
+        <th>Pontos de Vida Ganhos</th>
+        <th>Pontos de Reiryoku Ganhos</th>
+        <th>Bônus de Treinamento</th>
+    </tr>
+</thead>
+               <tbody>
+    <tr>
+        <td>1° Nível</td>
+        <td>Ponto de Partida, 1 Ponto de Progressão</td>
+        <td>Ponto de Partida + CON</td>
+        <td>5 + ESP</td>
+        <td>+2</td>
+    </tr>
+    <tr>
+        <td>2° Nível</td>
+        <td>1 Ponto de Progressão</td>
+        <td>5</td>
+        <td>3</td>
+        <td>+2</td>
+    </tr>
+    <tr>
+        <td>3° Nível</td>
+        <td>1 Ponto de Progressão, Aumento de Atributo</td>
+        <td>5</td>
+        <td>3</td>
+        <td>+2</td>
+    </tr>
+    <tr>
+        <td>4° Nível</td>
+        <td>1 Ponto de Progressão</td>
+        <td>5</td>
+        <td>3</td>
+        <td>+2</td>
+    </tr>
+    <tr>
+        <td>5° Nível</td>
+        <td>1 Ponto de Progressão</td>
+        <td>5 + CON</td>
+        <td>3 + ESP</td>
+        <td>+3</td>
+    </tr>
+    <tr>
+        <td>6° Nível</td>
+        <td>1 Ponto de Progressão, Aumento de Atributo</td>
+        <td>5</td>
+        <td>3</td>
+        <td>+3</td>
+    </tr>
+    <tr>
+        <td>7° Nível</td>
+        <td>1 Ponto de Progressão</td>
+        <td>5</td>
+        <td>3</td>
+        <td>+3</td>
+    </tr>
+    <tr>
+        <td>8° Nível</td>
+        <td>1 Ponto de Progressão</td>
+        <td>5</td>
+        <td>3</td>
+        <td>+3</td>
+    </tr>
+    <tr>
+        <td>9° Nível</td>
+        <td>1 Ponto de Progressão, Aumento de Atributo</td>
+        <td>6 + CON</td>
+        <td>3 + ESP</td>
+        <td>+4</td>
+    </tr>
+    <tr>
+        <td>10° Nível</td>
+        <td>1 Ponto de Progressão</td>
+        <td>6</td>
+        <td>3</td>
+        <td>+4</td>
+    </tr>
+    <tr>
+        <td>11° Nível</td>
+        <td>1 Ponto de Progressão</td>
+        <td>6</td>
+        <td>3</td>
+        <td>+4</td>
+    </tr>
+    <tr>
+        <td>12° Nível</td>
+        <td>1 Ponto de Progressão, Aumento de Atributo</td>
+        <td>6</td>
+        <td>3</td>
+        <td>+4</td>
+    </tr>
+    <tr>
+        <td>13° Nível</td>
+        <td>1 Ponto de Progressão</td>
+        <td>6 + CON</td>
+        <td>3 + ESP</td>
+        <td>+5</td>
+    </tr>
+    <tr>
+        <td>14° Nível</td>
+        <td>1 Ponto de Progressão</td>
+        <td>6</td>
+        <td>3</td>
+        <td>+5</td>
+    </tr>
+    <tr>
+        <td>15° Nível</td>
+        <td>1 Ponto de Progressão, Aumento de Atributo</td>
+        <td>6</td>
+        <td>3</td>
+        <td>+5</td>
+    </tr>
+    <tr>
+        <td>16° Nível</td>
+        <td>1 Ponto de Progressão</td>
+        <td>6</td>
+        <td>3</td>
+        <td>+5</td>
+    </tr>
+    <tr>
+        <td>17° Nível</td>
+        <td>1 Ponto de Progressão</td>
+        <td>7 + CON</td>
+        <td>3 + ESP</td>
+        <td>+6</td>
+    </tr>
+    <tr>
+        <td>18° Nível</td>
+        <td>1 Ponto de Progressão, Aumento de Atributo</td>
+        <td>7</td>
+        <td>3</td>
+        <td>+6</td>
+    </tr>
+    <tr>
+        <td>19° Nível</td>
+        <td>1 Ponto de Progressão</td>
+        <td>7</td>
+        <td>3</td>
+        <td>+6</td>
+    </tr>
+    <tr>
+        <td>20° Nível</td>
+        <td>1 Ponto de Progressão</td>
+        <td>7</td>
+        <td>3</td>
+        <td>+6</td>
+    </tr>
+</tbody>
+            </table>
+        </div>
+
+        <div class="content-section">
+            <h3>As 4 Artes do Zankensoki</h3>
+
+            <div class="hero-note" style="margin-top:16px;">
+                O Zankensoki representa os quatro pilares do combate Shinigami.
+            </div>
+
+            <div class="zankensoki-grid">
+
+                <div class="art-card">
+                    <h4>Zanjutsu</h4>
+                    <p>Arte da espada e da Zanpakutō.</p>
+                </div>
+
+                <div class="art-card">
+                    <h4>Hakuda</h4>
+                    <p>Combate corporal e artes marciais.</p>
+                </div>
+
+                <div class="art-card">
+                    <h4>Hohō</h4>
+                    <p>Velocidade e Shunpo.</p>
+                </div>
+
+                <div class="art-card">
+                    <h4>Kidō</h4>
+                    <p>Feitiçaria espiritual: Hadō, Bakudō e Kaido.</p>
+                </div>
+
+            </div>
+        </div>
+
+        <h2 class="subsection-title">Explicações Adicionais do Sistema</h2>
+
+        <div class="mechanics-grid">
+
+            <div class="mech-card">
+                <div class="mech-title">Cálculo de Ressonância</div>
+
+                <div class="formula-box">
+                    Ressonância = (REI ÷ 2) + Nível + Bônus + Vontade
+                </div>
+
+                <p>Representa a intensidade da conexão entre a alma do personagem e sua Entidade.</p>
+            </div>
+
+            <div class="mech-card">
+                <div class="mech-title">Tratos Espirituais</div>
+
+                <p>
+                    Funcionam como votos de restrição: o personagem sacrifica algo importante para obter um pico de poder.
+                </p>
+
+                <ul>
+                    <li>Converter PR em Ressonância.</li>
+                    <li>Pedir auxílio imediato à Entidade.</li>
+                    <li>Usar técnicas acima do seu limite.</li>
+                </ul>
+            </div>
+
+            <div class="mech-card">
+                <div class="mech-title">Baixa Ressonância</div>
+
+                <p>
+                    Habilidades podem continuar utilizáveis, porém aplicam sequelas narrativas e nerfs mecânicos severos.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+</div>
+
+<script>
+    function createParticles(){
+        const header = document.querySelector('header');
+
+        const oldParticles = header.querySelectorAll('.particle');
+        oldParticles.forEach(p => p.remove());
+
+        for(let i=0;i<8;i++){
+            const particle = document.createElement('div');
+
+            particle.classList.add('particle');
+
+            particle.style.cssText = `
+                position:absolute;
+                width:2.5px;
+                height:2.5px;
+                background:rgba(255,107,53,.6);
+                border-radius:50%;
+                left:${Math.random()*100}%;
+                top:${Math.random()*100}%;
+                animation:float ${3.5+Math.random()*3.5}s infinite linear;
+                opacity:${Math.random()*0.4 + 0.3};
+                pointer-events:none;
+            `;
+
+            header.appendChild(particle);
+        }
+    }
+
+    createParticles();
+    setInterval(createParticles,10000);
+</script>
+
+</body>
+</html>
